@@ -210,13 +210,9 @@ footer p{margin:8px 0 0}
       <div class="kpis rv d3"><div><b class="gt" data-stat="views">6M+</b><small>views on Instagram<sup>*</sup></small></div><div><b class="gt" data-stat="followers">17K</b><small>followers</small></div><div><b class="gt" data-stat="big">14</b><small>Reels over 1M views<sup>*</sup></small></div></div>
 
       <div class="mock rv d2" aria-hidden="true">
-        <div class="pg front tk"><div class="tkin">
-          <div class="tkchips"><span>Drinks</span><span>Restaurants</span><span>Luxury</span><span>Cars</span><span>Real estate</span></div>
-          <small>Free guide by Zara Al-Hayat</small>
-          <b>How I Got My First</b><b class="gt">Brand Deals</b>
-          <i>From the first DM to the first paid post</i>
-          <em>Draft cover</em>
-        </div></div>
+        <div class="pg b2"><img src="pages/f06.jpg" alt="" width="827" height="1170" loading="lazy"></div>
+        <div class="pg b1"><img src="pages/f04.jpg" alt="" width="827" height="1170" loading="lazy"></div>
+        <div class="pg front"><img src="pages/f01.jpg" alt="" width="827" height="1170" fetchpriority="high"></div>
         <div class="badge a"><i>✓</i><b>Real deals</b>&nbsp;· from my own account</div>
         <div class="badge b"><i>♥</i>Small accounts welcome</div>
       </div>
@@ -249,8 +245,22 @@ footer p{margin:8px 0 0}
       <div class="rv d1"><small>Step 2</small><b>The first DM</b>What a real brand inquiry looks like, and how to answer.</div>
       <div class="rv d2"><small>Step 3</small><b>Your price</b>How to set a rate without underselling yourself.</div>
       <div class="rv d3"><small>Step 4</small><b>The deal</b>What to agree on before you post anything.</div>
-      <div class="rv d3"><small>Step 5</small><b>Do it properly</b>The permit you need for paid posts in the UAE.</div>
+      <div class="rv d3"><small>Step 5</small><b>Your first deal</b>Five steps, even with a small account.</div>
     </div>
+  </div>
+</section>
+
+<section class="ivory">
+  <div class="wrap">
+    <div class="kick rv" style="text-align:center">A look inside</div>
+    <h3 class="rv d1" style="text-align:center">Real pages, <em>not a teaser.</em></h3>
+    <div class="strip" id="strip">
+      <figure class="rv"><div class="pg"><img src="pages/f03.jpg" alt="Page: Brands don't find you. Your Reels do." width="827" height="1170" loading="lazy"></div><figcaption><b>It started with views</b>Why brands found me first</figcaption></figure>
+      <figure class="rv d1"><div class="pg"><img src="pages/f04.jpg" alt="Page: Four kinds of brand messages" width="827" height="1170" loading="lazy"></div><figcaption><b>Four kinds of messages</b>Gifted, affiliate, paid or UGC</figcaption></figure>
+      <figure class="rv d2"><div class="pg"><img src="pages/f06.jpg" alt="Page: My reply to every inquiry" width="827" height="1170" loading="lazy"></div><figcaption><b>My reply to every inquiry</b>Word for word</figcaption></figure>
+      <figure class="rv d3"><div class="pg"><img src="pages/f11.jpg" alt="Page: Five steps for your first deal" width="827" height="1170" loading="lazy"></div><figcaption><b>Five steps</b>To your first deal</figcaption></figure>
+    </div>
+    <p class="hint" id="hint">Swipe →</p>
   </div>
 </section>
 
@@ -264,7 +274,7 @@ footer p{margin:8px 0 0}
       <li class="rv"><i>✓</i><span>How to answer a brand DM so it turns into a paid deal</span></li>
       <li class="rv d1"><i>✓</i><span>Paid posts and UGC: what's the difference, and what to offer</span></li>
       <li class="rv"><i>✓</i><span>What to agree on before you post, so you get paid</span></li>
-      <li class="rv d1"><i>✓</i><span>The UAE permit you need for paid posts</span></li>
+      <li class="rv d1"><i>✓</i><span>The four kinds of brand messages (gifted, affiliate, paid, UGC) and how to tell them apart</span></li>
     </ul>
   </div>
 </section>
@@ -362,6 +372,10 @@ form.addEventListener('submit', async e => {
   } catch (_) { /* network or preview block: still continue to the thank-you page */ }
   location.href = next;
 });
+{
+const strip = document.getElementById('strip');
+strip.addEventListener('scroll', () => document.getElementById('hint').style.opacity = 0, {once: true, passive: true});
+}
 </script>
 </body>
 </html>
