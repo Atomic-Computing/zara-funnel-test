@@ -120,6 +120,19 @@ h2 em{font-style:normal;color:var(--g1)}
 .facts span{font-size:13px;font-weight:500;padding:7px 13px;border-radius:99px;background:#fff;border:1px solid var(--line)}
 blockquote{margin:24px 0 0;padding:0 0 0 18px;border-left:2px solid var(--g2);font:500 21px/1.42 Barlow,sans-serif;color:var(--ink)}
 
+.aring{width:min(76vw,340px);margin:0 auto;border-radius:50%;padding:3px;background:var(--gold);box-shadow:0 40px 60px -40px rgba(120,80,30,.6)}
+.aring img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;border:6px solid #fff;transform:scale(1);clip-path:circle(50%)}
+.soc{display:grid;gap:16px;margin-top:30px;max-width:760px;margin-left:auto;margin-right:auto}
+.sc{display:flex;align-items:center;gap:18px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 40px 70px -55px rgba(80,55,20,.55);transition:transform .4s}
+.sc:hover{transform:translateY(-4px)}
+.sc .av{flex:0 0 76px;height:76px;border-radius:50%;padding:2.5px;background:var(--gold)}
+.sc .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #fff}
+.sc .t{flex:1}
+.sc small{display:block;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--g1)}
+.sc b{display:block;font:600 24px/1.15 'Barlow Semi Condensed',Barlow,sans-serif}
+.sc span{display:block;color:var(--ink2);font-size:14.5px}
+.sc .go{flex:0 0 46px;height:46px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:#1a120a}
+.sc .go svg{width:20px;height:20px}
 /* shop */
 .shop{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 22px 20px;margin:0 -22px;scrollbar-width:none}
 .shop::-webkit-scrollbar{display:none}
@@ -174,7 +187,7 @@ footer p{margin:8px auto 0;max-width:620px}
   .path .vis{height:270px}.path .vis img{width:175px}
   .path .txt{padding:28px 26px 28px}
   .about{grid-template-columns:380px 1fr;gap:70px}
-  .arch{width:380px}
+  .arch{width:380px}.aring{width:380px}
   .shop{justify-content:center;overflow:visible;padding:34px 0 10px;margin:0}
   .prod{flex:0 0 230px}
   .collab{padding:56px 56px}
@@ -195,7 +208,7 @@ footer p{margin:8px auto 0;max-width:620px}
     <nav class="links">
       <a href="#about">About</a>
       <a href="#free">Free guides</a>
-      <a href="shop/">Shop</a>
+      <a href="#social">Social</a>
       <a href="#brands">Brands</a>
       <a data-ig href="#">Instagram</a>
     </nav>
@@ -205,7 +218,7 @@ footer p{margin:8px auto 0;max-width:620px}
 <div class="menu" id="menu">
   <a href="#about">About</a>
   <a href="#free">Free guides</a>
-  <a href="shop/">Shop</a>
+  <a href="#social">Social</a>
   <a href="#brands">Brands</a>
   <a data-ig href="#">Instagram</a>
 </div>
@@ -216,10 +229,10 @@ footer p{margin:8px auto 0;max-width:620px}
     <div>
       <span class="pill rv"><i></i>Dubai · UAE · Instagram</span>
       <h1 class="rv d1">Real life in Dubai, <em class="gt">told honestly.</em></h1>
-      <p class="lead rv d2">I show what life in the UAE is really like, not only the luxury side. Here you'll find my free guides, my shop for life in the UAE, and how my text Reels reach millions.</p>
+      <p class="lead rv d2">I show what life in the UAE is really like, not only the luxury side. Here you'll find my free guides for life in the UAE and for growing on Instagram, and how my text Reels reach millions.</p>
       <div class="ctas rv d3">
         <a class="btn" href="#free"><span>Get a free guide</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
-        <a class="ghost" href="shop/">Visit the shop</a>
+        <a class="ghost" data-ig href="#">Follow on Instagram</a>
       </div>
       <div class="kpis rv d3">
         <div><b class="gt" data-stat="views">50M</b><small>views on Instagram<sup>*</sup></small></div>
@@ -300,7 +313,7 @@ footer p{margin:8px auto 0;max-width:620px}
 
 <section class="ivory" id="about">
   <div class="wrap about">
-    <div class="arch rv"><img src="img/flight.jpg" alt="Zara on a flight" width="384" height="423" loading="lazy"></div>
+    <div class="aring rv"><img src="img/pink.jpg" alt="Zara Al-Hayat" width="760" height="760" loading="lazy"></div>
     <div>
       <span class="kick rv">Who's behind this</span>
       <h2 class="rv d1">Hi, I'm <em>Zara.</em></h2>
@@ -312,22 +325,14 @@ footer p{margin:8px auto 0;max-width:620px}
   </div>
 </section>
 
-<section id="shop">
+<section id="social">
   <div class="wrap">
     <div class="head rv">
-      <span class="kick">The shop</span>
-      <h2>Living in the UAE, <em>without the expensive mistakes.</em></h2>
-      <p class="sub">Guides, tools and checklists for employees, freelancers, business owners, families and investors.</p>
+      <span class="kick">Follow along</span>
+      <h2>Real life in Dubai, <em>every week.</em></h2>
+      <p class="sub">Lifestyle, food, travel and cars, plus the practical side of the UAE that nobody tells you about.</p>
     </div>
-    <div class="shop">
-      <a class="prod rv d1" href="shop/#shop"><div class="pg"><img src="shop/img/bundle.jpg" alt="" loading="lazy"></div><span class="lbl">Best value</span><b>The Complete Dubai Move Bundle</b><small>Guide, calculator, checklists, country pack and templates</small></a>
-      <a class="prod rv d2" href="shop/guide/index.html"><div class="pg"><img src="shop/img/cover_guide.jpg" alt="" loading="lazy"></div><span class="lbl">Bestseller</span><b>Moving to Dubai &amp; the UAE: The Honest Guide</b><small>241 pages, 73 chapters</small></a>
-      <a class="prod rv d3" href="shop/calculator/index.html"><div class="pg"><img src="shop/img/cover_calculator.jpg" alt="" loading="lazy"></div><span class="lbl">Online app</span><b>UAE Budget Calculator</b><small>Your real monthly number in 2 minutes</small></a>
-      <a class="prod rv d3" href="shop/#shop"><div class="pg"><img src="shop/img/cover_creator_starter_kit.jpg" alt="" loading="lazy"></div><span class="lbl">For creators</span><b>Creator Starter Kit</b><small>Permit, licence, media kit, pitch emails, contract</small></a>
-    </div>
-    <div class="center rv"><a class="btn" href="shop/"><span>See all products</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
-      <div class="pay"><span>Instant access after payment</span><span>Card, Apple Pay, Google Pay</span><span>Secure checkout by Ziina</span></div>
-    </div>
+    <div class="soc" id="soc"></div>
   </div>
 </section>
 
@@ -355,19 +360,11 @@ footer p{margin:8px auto 0;max-width:620px}
   </div>
 </section>
 
-<section class="ig">
-  <div class="wrap">
-    <div class="ring rv"><img src="img/zara.jpg" alt="" width="640" height="640" loading="lazy"></div>
-    <h2 class="rv d1">Come say hi on <em>Instagram.</em></h2>
-    <p class="sub rv d2" style="margin-left:auto;margin-right:auto">Real life, practical tips and the occasional view from 30,000 feet.</p>
-    <a class="btn rv d3" data-ig href="#"><span>Follow @zara.alhayat</span></a>
-  </div>
-</section>
 </main>
 
 <footer>
   <div class="wrap">
-    <nav><a href="#free">Free guides</a><a href="shop/">Shop</a><a href="#brands">Brands</a><a data-ig href="#">Instagram</a><a href="#" data-privacy>Privacy policy</a><a href="#" data-imprint>Imprint</a></nav>
+    <nav><a href="#free">Free guides</a><a href="#social">Social</a><a href="#brands">Brands</a><a data-ig href="#">Instagram</a><a href="#" data-privacy>Privacy policy</a><a href="#" data-imprint>Imprint</a></nav>
     <p>© <span id="yr">2026</span> Zara Al-Hayat · @zara.alhayat · Dubai, UAE</p>
     <p>Information only, not legal, tax or financial advice. Rules in the UAE change often.</p>
   </div>
@@ -384,6 +381,12 @@ const STAT_NOTE = '* Views: sum of the counts shown on @zara.alhayat Reels, 20 D
 // -------------------
 
 const igUrl = 'https://www.instagram.com/' + INSTAGRAM + '/';
+// Social links shown in "Follow along". Add more entries (TikTok, YouTube, WhatsApp channel ...) with a https url.
+const SOCIALS = [
+  {net: 'Instagram', name: '@' + INSTAGRAM, text: '17K followers · text Reels, lifestyle and life in the UAE', url: igUrl, img: 'img/zara.jpg'}
+];
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('soc').innerHTML = SOCIALS.filter(x => /^https:/.test(x.url)).map(x => `<a class="sc rv in" href="${esc(x.url)}" target="_blank" rel="noopener"><div class="av"><img src="${esc(x.img)}" alt=""></div><div class="t"><small>${esc(x.net)}</small><b>${esc(x.name)}</b><span>${esc(x.text)}</span></div><div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></div></a>`).join('');
 for (const a of document.querySelectorAll('[data-ig]')) { a.href = igUrl; a.target = '_blank'; a.rel = 'noopener'; }
 for (const a of document.querySelectorAll('[data-mail]')) a.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Collaboration with Zara Al-Hayat');
 for (const el of document.querySelectorAll('[data-stat]')) el.textContent = STATS[el.dataset.stat];
