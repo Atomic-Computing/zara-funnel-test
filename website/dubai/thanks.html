@@ -32,6 +32,7 @@ h2{font:600 30px/1.1 'Barlow Semi Condensed',Barlow,sans-serif;margin:8px 0 0}
 .ghost{display:flex;align-items:center;justify-content:center;padding:16px 24px;border-radius:99px;font:600 16px Barlow,sans-serif;background:#fff;border:1px solid #e3d3b5}
 .offers{padding:44px 0;text-align:center}
 .offer{margin-top:22px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 20px;box-shadow:0 40px 70px -55px rgba(80,55,20,.55)}
+.oimg{width:150px;margin:0 auto 16px;display:block;border-radius:4px;box-shadow:0 24px 40px -24px rgba(80,55,20,.6)}
 .offer h3{font:600 24px/1.15 'Barlow Semi Condensed',Barlow,sans-serif;margin:6px 0 0}
 .offer p{color:var(--ink2);margin:8px 0 0}
 .offer .pr{font:600 26px 'Barlow Semi Condensed',Barlow,sans-serif;margin-top:12px}
@@ -75,12 +76,14 @@ const PRIVACY_URL = '', IMPRINT_URL = '';
 // Paid Dubai offers, shown in this order (first = small order bump, then the masterclass).
 // Empty list = no offer section. Example entry:
 // {kicker:'Limited offer', title:'...', text:'...', price:'$29', was:'', url:'https://...'}
-const OFFERS = [];
+const OFFERS = [
+  {kicker: 'Welcome offer', img: 'pages/m01.jpg', title: 'Moving to Dubai Masterclass', text: 'Your first 90 days in the UAE, step by step: visa, documents, money, home, insurance and the rules that matter. 30 pages, 4 parts, 17 chapters.', price: '$97', was: '$147', url: ''}  // price not confirmed yet
+];
 const qs = new URLSearchParams(location.search), n = (qs.get('n') || '').trim().slice(0, 40);
 if (n) document.getElementById('nm').textContent = n + ', that worked!';
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 if (OFFERS.length) {
-  document.getElementById('olist').innerHTML = OFFERS.map(o => `<div class="offer"><span class="kick">${esc(o.kicker||'')}</span><h3>${esc(o.title)}</h3><p>${esc(o.text||'')}</p><div class="pr">${esc(o.price)}${o.was ? `<s>${esc(o.was)}</s>` : ''}</div><a class="btn" href="${/^https:/.test(o.url) ? esc(o.url) : '#'}">Yes, I want this</a></div>`).join('');
+  document.getElementById('olist').innerHTML = OFFERS.map(o => `<div class="offer">${o.img ? `<img class="oimg" src="${esc(o.img)}" alt="">` : ''}<span class="kick">${esc(o.kicker||'')}</span><h3>${esc(o.title)}</h3><p>${esc(o.text||'')}</p><div class="pr">${esc(o.price)}${o.was ? `<s>${esc(o.was)}</s>` : ''}</div><a class="btn" href="${/^https:/.test(o.url) ? esc(o.url) : '#'}">Yes, I want this</a></div>`).join('');
   document.getElementById('offers').hidden = false;
 }
 document.getElementById('yr').textContent = new Date().getFullYear();
