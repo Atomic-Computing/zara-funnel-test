@@ -62,6 +62,9 @@ h1 em{font-style:normal;display:block}
 .badge.b{right:-7%;top:9%;animation:bob 5.6s ease-in-out .8s infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 
+const strip = document.getElementById('strip');
+strip.addEventListener('scroll', () => document.getElementById('hint').style.opacity = 0, {once: true, passive: true});
+
 /* form */
 .card{position:relative;background:#fff;border-radius:22px;padding:24px 20px 20px;border:1px solid var(--line);box-shadow:0 40px 80px -50px rgba(80,55,20,.5),0 2px 0 rgba(255,255,255,.8) inset}
 .card:before{content:"";position:absolute;inset:-1px;border-radius:23px;padding:1px;background:linear-gradient(140deg,var(--g3),transparent 30%,transparent 70%,var(--g3));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
@@ -202,21 +205,17 @@ footer p{margin:8px 0 0}
 <section class="hero" style="padding-top:12px">
   <div class="wrap hgrid">
     <div class="center-m">
-      <span class="pill rv"><i></i>Free guide · 6 tools I use</span>
+      <span class="pill rv"><i></i>Free guide · 14 pages</span>
       <h1 class="rv d1">Social Media Side Income <em class="gt">Starter Kit</em></h1>
-      <p class="lead rv d2">The tools that turn views into income: what each one does, what it costs, and how they connect from a comment on a Reel to a sale.</p>
+      <p class="lead rv d2">The six tools I use to turn views into income: what each one does, what it really costs, and your first hour with it.</p>
       <div class="kpis rv d3"><div><b class="gt" data-stat="views">6M+</b><small>views on Instagram<sup>*</sup></small></div><div><b class="gt" data-stat="followers">17K</b><small>followers</small></div><div><b class="gt" data-stat="big">14</b><small>Reels over 1M views<sup>*</sup></small></div></div>
 
       <div class="mock rv d2" aria-hidden="true">
-        <div class="pg front tk"><div class="tkin">
-          <div class="tkchips"><span>Claude</span><span>HeyGen</span><span>ManyChat</span><span>Kit</span><span>Canva</span><span>Ziina</span></div>
-          <small>Free guide by Zara Al-Hayat</small>
-          <b>Social Media Side Income</b><b class="gt">Starter Kit</b>
-          <i>From a comment on a Reel to a sale</i>
-          <em>Draft cover</em>
-        </div></div>
-        <div class="badge a"><i>✓</i><b>6 tools</b>&nbsp;· free plans first</div>
-        <div class="badge b"><i>♥</i>No filming yourself</div>
+        <div class="pg b1"><img src="pages/p3.jpg" alt="" width="827" height="1170" loading="lazy"></div>
+        <div class="pg b2"><img src="pages/p4.jpg" alt="" width="827" height="1170" loading="lazy"></div>
+        <div class="pg front"><img src="pages/p1.jpg" alt="" width="827" height="1170" fetchpriority="high"></div>
+        <div class="badge a"><i>✓</i><b>6 tools</b>&nbsp;· all start at $0</div>
+        <div class="badge b"><i>✓</i>14-page PDF</div>
       </div>
     </div>
 
@@ -244,7 +243,7 @@ footer p{margin:8px 0 0}
     <h3 class="rv d1" style="text-align:center">One Reel, <em>five steps</em> to a sale.</h3>
     <div class="flow">
       <div class="rv"><small>Step 1</small><b>A Reel</b>Written with Claude, posted as a text Reel or with your HeyGen twin.</div>
-      <div class="rv d1"><small>Step 2</small><b>A comment</b>People comment one keyword under the Reel.</div>
+      <div class="rv d1"><small>Step 2</small><b>A comment</b>People comment one keyword like GUIDE under the Reel.</div>
       <div class="rv d2"><small>Step 3</small><b>A DM</b>ManyChat sends the link to your free guide.</div>
       <div class="rv d3"><small>Step 4</small><b>An email</b>Kit delivers the guide and a few follow-up emails.</div>
       <div class="rv d3"><small>Step 5</small><b>A sale</b>Your small PDF product, paid by card or Apple Pay.</div>
@@ -259,11 +258,25 @@ footer p{margin:8px 0 0}
     <ul class="list">
       <li class="rv"><i>✓</i><span>The 6 tools I use and the one job each of them does</span></li>
       <li class="rv d1"><i>✓</i><span>What each one costs, and which free plan is enough to start</span></li>
-      <li class="rv"><i>✓</i><span>Claude prompts that write your Reels, your freebie and your emails</span></li>
+      <li class="rv"><i>✓</i><span>A ready Claude setup for your Reels and your freebie</span></li>
       <li class="rv d1"><i>✓</i><span>How to get your own AI twin in HeyGen, so you don't film every day</span></li>
       <li class="rv"><i>✓</i><span>ManyChat: from a comment to an email address, the rules included</span></li>
-      <li class="rv d1"><i>✓</i><span>Taking payments from the UAE, and what works where</span></li>
+      <li class="rv d1"><i>✓</i><span>Taking payments with Ziina in the UAE, and what does the same job elsewhere</span></li>
     </ul>
+  </div>
+</section>
+
+<section class="ivory">
+  <div class="wrap">
+    <div class="kick rv" style="text-align:center">A look inside</div>
+    <h3 class="rv d1" style="text-align:center">Real pages, <em>not a teaser.</em></h3>
+    <div class="strip" id="strip">
+      <figure class="rv"><div class="pg"><img src="pages/p3.jpg" alt="Page: how the six tools connect" width="827" height="1170" loading="lazy"></div><figcaption><b>How it connects</b>Six tools, one system</figcaption></figure>
+      <figure class="rv d1"><div class="pg"><img src="pages/p4.jpg" alt="Page: what it costs" width="827" height="1170" loading="lazy"></div><figcaption><b>What it really costs</b>Every tool starts at $0</figcaption></figure>
+      <figure class="rv d2"><div class="pg"><img src="pages/p7.jpg" alt="Page: ManyChat" width="827" height="1170" loading="lazy"></div><figcaption><b>ManyChat</b>From comment to email</figcaption></figure>
+      <figure class="rv d3"><div class="pg"><img src="pages/p11.jpg" alt="Page: 7-day setup plan" width="827" height="1170" loading="lazy"></div><figcaption><b>Your first 7 days</b>Set it up step by step</figcaption></figure>
+    </div>
+    <p class="hint" id="hint">Swipe →</p>
   </div>
 </section>
 
@@ -283,7 +296,7 @@ footer p{margin:8px 0 0}
     <div class="kick rv" style="text-align:center">Questions</div>
     <h3 class="rv d1" style="text-align:center">Good to <em>know.</em></h3>
     <div class="faq">
-      <details class="rv"><summary>Is it really free?</summary><p>Yes. No payment, no card. You get the guide by email.</p></details>
+      <details class="rv"><summary>Is it really free?</summary><p>Yes. No payment, no card. You get the 14-page PDF by email.</p></details>
       <details class="rv"><summary>Do I need to pay for all these tools?</summary><p>No. The guide shows which free plans are enough to start and when an upgrade is worth it. Prices are checked when the guide is written; check them again before you sign up.</p></details>
       <details class="rv"><summary>Do I have to show my face?</summary><p>No. Text Reels and an AI twin both work without filming yourself every day.</p></details>
       <details class="rv"><summary>Will I make money with this?</summary><p>No one can promise that. The guide shows the tools behind my own funnel and how they connect. What you sell and how much is up to you.</p></details>
