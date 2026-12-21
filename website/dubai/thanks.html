@@ -77,6 +77,7 @@ const PRIVACY_URL = '', IMPRINT_URL = '';
 // Empty list = no offer section. Example entry:
 // {kicker:'Limited offer', title:'...', text:'...', price:'$29', was:'', url:'https://...'}
 const OFFERS = [
+  {kicker: 'Add this first', img: 'pages/p01.jpg', title: 'Get Paid as a Creator in the UAE', text: 'The Advertiser Permit and your licence, step by step: what you need, what it costs, and how to post for brands without fear of a fine. 14 pages.', price: '$29', was: '', url: ''},
   {kicker: 'Welcome offer', img: 'pages/m01.jpg', title: 'Moving to Dubai Masterclass', text: 'Your first 90 days in the UAE, step by step: visa, documents, money, home, insurance and the rules that matter. 30 pages, 4 parts, 17 chapters.', price: '$97', was: '$147', url: ''}  // price not confirmed yet
 ];
 const qs = new URLSearchParams(location.search), n = (qs.get('n') || '').trim().slice(0, 40);
