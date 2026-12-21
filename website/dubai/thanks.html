@@ -30,6 +30,13 @@ h2{font:600 30px/1.1 'Barlow Semi Condensed',Barlow,sans-serif;margin:8px 0 0}
 .ctas{display:grid;gap:12px;margin-top:22px}
 .btn{display:flex;align-items:center;justify-content:center;padding:17px 24px;border-radius:99px;font:600 16px Barlow,sans-serif;color:#1a120a;background:linear-gradient(100deg,#b57f39,#e2b359 30%,#f6d27a 50%,#d4a14e 70%,#b57f39);box-shadow:0 16px 34px -14px rgba(166,107,47,.7)}
 .ghost{display:flex;align-items:center;justify-content:center;padding:16px 24px;border-radius:99px;font:600 16px Barlow,sans-serif;background:#fff;border:1px solid #e3d3b5}
+.offers{padding:44px 0;text-align:center}
+.offer{margin-top:22px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 20px;box-shadow:0 40px 70px -55px rgba(80,55,20,.55)}
+.offer h3{font:600 24px/1.15 'Barlow Semi Condensed',Barlow,sans-serif;margin:6px 0 0}
+.offer p{color:var(--ink2);margin:8px 0 0}
+.offer .pr{font:600 26px 'Barlow Semi Condensed',Barlow,sans-serif;margin-top:12px}
+.offer .pr s{color:var(--mute);font-size:18px;margin-left:8px}
+.offer .btn{margin-top:14px}
 footer{padding:30px 0 40px;text-align:center;font-size:12px;color:var(--mute);border-top:1px solid var(--line)}
 footer a{margin:0 8px}
 @media (min-width:700px){h1{font-size:58px}.ctas{grid-template-columns:1fr 1fr}}
@@ -45,6 +52,9 @@ footer a{margin:0 8px}
     <div class="steps"><div><b>1</b>Open the email from Zara</div><div><b>2</b>Tap "Confirm"</div><div><b>3</b>Your guide arrives</div></div>
     <p class="note">Tip: move the email to your inbox so the next ones don't land in spam.</p>
   </div>
+</section>
+<section class="offers" id="offers" hidden>
+  <div class="wrap"><span class="kick">Your next step</span><h2>Want to skip the expensive mistakes completely?</h2><div id="olist"></div></div>
 </section>
 <section class="more">
   <div class="wrap">
@@ -62,9 +72,17 @@ footer a{margin:0 8px}
 {
 const INSTAGRAM = 'zara.alhayat';
 const PRIVACY_URL = '', IMPRINT_URL = '';
-// The paid Dubai product is not ready yet: add its offer here once it exists.
+// Paid Dubai offers, shown in this order (first = small order bump, then the masterclass).
+// Empty list = no offer section. Example entry:
+// {kicker:'Limited offer', title:'...', text:'...', price:'$29', was:'', url:'https://...'}
+const OFFERS = [];
 const qs = new URLSearchParams(location.search), n = (qs.get('n') || '').trim().slice(0, 40);
 if (n) document.getElementById('nm').textContent = n + ', that worked!';
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if (OFFERS.length) {
+  document.getElementById('olist').innerHTML = OFFERS.map(o => `<div class="offer"><span class="kick">${esc(o.kicker||'')}</span><h3>${esc(o.title)}</h3><p>${esc(o.text||'')}</p><div class="pr">${esc(o.price)}${o.was ? `<s>${esc(o.was)}</s>` : ''}</div><a class="btn" href="${/^https:/.test(o.url) ? esc(o.url) : '#'}">Yes, I want this</a></div>`).join('');
+  document.getElementById('offers').hidden = false;
+}
 document.getElementById('yr').textContent = new Date().getFullYear();
 for (const a of document.querySelectorAll('[data-ig]')) { a.href = 'https://www.instagram.com/' + INSTAGRAM + '/'; a.target = '_blank'; a.rel = 'noopener'; }
 for (const a of document.querySelectorAll('[data-privacy]')) PRIVACY_URL ? (a.href = PRIVACY_URL) : a.addEventListener('click', e => e.preventDefault());
