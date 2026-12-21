@@ -1,0 +1,9 @@
+# zara-alhayat.com – site structure (draft)
+
+- `/` – main website (index.html, img/)
+- `/viral/` – VIRAL funnel (opt-in + thank-you with Masterclass offer)
+- `/monetization/` – Creator Money Toolkit opt-in (draft; freebie PDF and webhook not built yet) + Masterclass thank-you
+- `/dubai/` – for now redirects to `/shop/free/` (today's free Dubai guide)
+- `/shop/` – today's site from zara-alhayat.com, moved unchanged (not in this repo; Sarim's code)
+
+Not live. Settings are the consts at the bottom of each page's script.
