@@ -94,8 +94,8 @@ const PRIVACY_URL = '', IMPRINT_URL = '';
 // Empty list = no offer section. Example entry:
 // {kicker:'Limited offer', title:'...', text:'...', price:'$29', was:'', url:'https://...'}
 const OFFERS = [
-  {kicker: 'Add this first', img: 'pages/c01.jpg', title: 'Get Paid as a Creator', text: 'Licence, ad rules, taxes and getting paid, made simple. 13 pages.', price: '$29', was: '', url: ''},
-  {kicker: 'Welcome offer', img: 'pages/m01.jpg', title: 'Moving to Dubai Masterclass Bundle', text: 'Your first 90 days in the UAE, step by step: visa, documents, money, home, insurance and the rules that matter. 30 pages, 4 parts, 17 chapters.', price: '$97', was: '$147', url: ''}  // price not confirmed yet
+  {kicker: 'Add this first', img: 'pages/c01.jpg', title: 'Get Paid as a Creator', text: 'Licence, ad rules, taxes and getting paid, made simple. 13 pages.', price: '$29', was: '', url: 'https://hook.eu2.make.com/s416k6k9ukkjzhdvxmsinz9wd5oclf6x?product=dubai-bump'},
+  {kicker: 'Welcome offer', img: 'pages/m01.jpg', title: 'Moving to Dubai Masterclass Bundle', text: 'Your first 90 days in the UAE, step by step: visa, documents, money, home, insurance and the rules that matter. 30 pages, 4 parts, 17 chapters.', price: '$97', was: '$147', url: 'https://hook.eu2.make.com/s416k6k9ukkjzhdvxmsinz9wd5oclf6x?product=dubai-masterclass&plan=offer'}  // price not confirmed yet
 ];
 const qs = new URLSearchParams(location.search), n = (qs.get('n') || '').trim().slice(0, 40);
 const fromMail = /^(mail|confirm|day)/i.test(qs.get('src') || ''); if (fromMail) document.body.classList.add('frommail');

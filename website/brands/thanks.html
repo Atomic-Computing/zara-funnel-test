@@ -94,8 +94,8 @@ const PRIVACY_URL = '', IMPRINT_URL = '';
 // Empty list = no offer section. Example entry:
 // {kicker:'Limited offer', title:'...', text:'...', price:'$29', was:'', url:'https://...'}
 const OFFERS = [
-  {kicker: 'Add this first', img: 'pages/b01.jpg', title: 'Media Kit & Rate Card Template', text: 'The media kit and rate card I send to brands, ready to fill in with your own numbers.', price: '$29', was: '', url: ''},  // working title, price not final
-  {kicker: 'Welcome offer', img: 'pages/m01.jpg', title: 'Brand Deals Masterclass', text: 'How to find, pitch, price and deliver brand deals, step by step.', price: '$97', was: '$147', url: ''}  // working title
+  {kicker: 'Add this first', img: 'pages/b01.jpg', title: 'Media Kit & Rate Card Template', text: 'The media kit and rate card I send to brands, ready to fill in with your own numbers.', price: '$29', was: '', url: 'https://hook.eu2.make.com/s416k6k9ukkjzhdvxmsinz9wd5oclf6x?product=brand-bump'},  // working title, price not final
+  {kicker: 'Welcome offer', img: 'pages/m01.jpg', title: 'Brand Deals Masterclass', text: 'How to find, pitch, price and deliver brand deals, step by step.', price: '$97', was: '$147', url: 'https://hook.eu2.make.com/s416k6k9ukkjzhdvxmsinz9wd5oclf6x?product=brand-masterclass&plan=offer'}  // working title
 ];
 const qs = new URLSearchParams(location.search), n = (qs.get('n') || '').trim().slice(0, 40);
 const fromMail = /^(mail|confirm|day)/i.test(qs.get('src') || ''); if (fromMail) document.body.classList.add('frommail');
